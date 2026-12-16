@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0B0A">
+<title>M. BarberShop Aveiro</title>
+<meta name="description" content="Barbearia, bilhar, bebidas e moda no centro de Aveiro - PA. Agende sem fila pelo WhatsApp.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/monograma-m.png">
+<meta property="og:image" content="assets/logo-mbarbershop.webp">
+<style>
+:root{--bg:#0A0B0A;--verde:#0E3323;--bronze:#C89D54;--bronze-2:#B88A44;--texto:#F2EFE9;--suave:rgba(242,239,233,.74);--linha:rgba(242,239,233,.15);--card:#111412;--r:16px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{background:var(--bg);color:var(--texto);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:88px;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:"Avenir Next","Trebuchet MS",system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em;font-weight:800}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--bronze);outline-offset:3px}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+section{padding:56px 0}
+h2{font-size:clamp(1.8rem,6vw,2.6rem);margin-bottom:12px}
+.lead{color:var(--suave);max-width:56ch;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:999px;font:700 1.05rem/1 inherit;font-family:inherit;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn-main{background:var(--bronze);color:#0A0B0A}
+.btn-main:hover{background:var(--bronze-2)}
+.btn-ghost{border-color:var(--linha);color:var(--texto)}
+.btn-ghost:hover{border-color:var(--bronze)}
+
+/* Cabeçalho */
+.top{position:sticky;top:0;z-index:20;background:rgba(10,11,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;line-height:1.2}
+.brand img{width:42px;height:42px;border-radius:50%;flex:none}
+.brand small{display:block;font-weight:500;font-size:.75rem;color:var(--suave)}
+.top nav{display:flex;align-items:center;gap:6px}
+.top .btn{min-height:44px;padding:0 18px;font-size:.95rem}
+.ig{min-height:44px;padding:0 10px;display:inline-flex;align-items:center;color:var(--suave);text-decoration:none;font-size:.92rem}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:48px 0 56px;background:radial-gradient(120% 80% at 90% 0%,var(--verde),transparent 62%),var(--bg)}
+.hero-grid{display:grid;gap:20px;align-items:center}
+.hero-logo{width:min(150px,38vw);height:auto;mix-blend-mode:lighten;order:-1}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(2.4rem,10vw,4.6rem);max-width:14ch;margin-bottom:16px}
+.hero p{color:var(--suave);font-size:1.12rem;max-width:44ch;margin-bottom:28px}
+.acoes{display:grid;gap:12px;max-width:380px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.pills a{padding:10px 16px;border:1px solid var(--linha);border-radius:999px;text-decoration:none;font-size:.95rem;background:rgba(14,51,35,.55)}
+
+/* História */
+.hist{display:grid;gap:16px}
+.bloco{padding:22px;background:var(--card);border:1px solid var(--linha);border-left:4px solid var(--bronze);border-radius:var(--r)}
+.bloco h3{font-size:1.3rem;margin-bottom:8px}
+.bloco p{color:var(--suave)}
+.equipe{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.equipe span{padding:8px 14px;border-radius:999px;background:var(--verde);font-size:.92rem}
+
+/* Ecossistema */
+.eco{background:var(--verde)}
+.pilares{display:grid;gap:14px}
+.card{display:flex;flex-direction:column;gap:10px;padding:22px;background:rgba(10,11,10,.6);border:1px solid rgba(200,157,84,.35);border-radius:var(--r)}
+.card h3{font-size:1.3rem;color:var(--bronze)}
+.card p{color:var(--suave);flex:1}
+.card .btn{margin-top:6px;min-height:50px}
+
+/* Agendamento */
+.rotina{display:grid;gap:12px;margin-bottom:20px}
+.rotina div{padding:16px 18px;border:1px dashed rgba(200,157,84,.5);border-radius:var(--r);color:var(--suave);font-size:.96rem}
+.rotina strong{display:block;color:var(--texto);margin-bottom:2px}
+form{padding:22px;background:var(--card);border:1px solid var(--linha);border-radius:var(--r)}
+fieldset{border:0;padding:0;margin-bottom:24px;min-width:0}
+legend{font-weight:700;margin-bottom:10px;font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{position:relative}
+.chips input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border:1.5px solid var(--linha);border-radius:999px;transition:background .15s}
+.chips input:checked+span{background:var(--bronze);border-color:var(--bronze);color:#0A0B0A;font-weight:700}
+.chips input:focus-visible+span{outline:3px solid var(--texto);outline-offset:2px}
+.campo{width:100%;min-height:52px;padding:0 16px;border-radius:12px;border:1.5px solid var(--linha);background:var(--bg);color:var(--texto);font:inherit}
+.resumo{min-height:1.6em;margin:-8px 0 16px;color:var(--suave);font-size:.95rem}
+.resumo.erro{color:var(--bronze);font-weight:700}
+form .btn{width:100%}
+
+/* Galeria */
+.galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.foto{display:flex;align-items:flex-end;aspect-ratio:1;padding:12px;border-radius:14px;border:1px solid var(--linha);background:linear-gradient(135deg,var(--verde),var(--bg)) center/cover;color:var(--suave);font-size:.85rem;overflow:hidden}
+.foto.grande{grid-column:span 2;aspect-ratio:16/9}
+.foto.ok{font-size:0}
+
+/* Rodapé */
+footer{padding:44px 0 32px;background:#070807;border-top:1px solid var(--linha)}
+footer h2{font-size:1.5rem}
+.foot-logo{width:64px;height:64px;border-radius:50%;margin-bottom:12px}
+.contatos{display:grid;gap:10px;margin:18px 0 24px;max-width:380px}
+footer small{color:var(--suave)}
+
+/* Barra fixa (celular) */
+.barra{position:fixed;inset:auto 0 0 0;z-index:30;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,11,10,.96);border-top:1px solid var(--linha);backdrop-filter:blur(8px)}
+.barra .btn-main{flex:1}
+
+@media (min-width:600px){.pilares,.rotina{grid-template-columns:1fr 1fr}.hist{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:768px){.hero-grid{grid-template-columns:1.2fr .8fr;gap:40px}.hero-logo{width:min(380px,100%);order:0;justify-self:center}.barra{display:none}body{padding-bottom:0}.galeria{grid-template-columns:repeat(3,1fr)}.foto.grande{grid-row:span 2;aspect-ratio:auto}form{padding:32px}form .btn{width:auto}}
+@media (min-width:980px){.pilares{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#topo"><img src="assets/monograma-m.png" alt="" width="42" height="42"><span>M. BarberShop<small data-t="cidade">Aveiro - PA</small></span></a>
+    <nav>
+      <a class="ig" data-ig href="#" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn btn-main" href="#agendar">Agendar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+
+  <!-- 1. HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+     <img class="hero-logo" src="assets/logo-mbarbershop.webp" alt="Logo da M. BarberShop: urbano e estilo, desde 2022" width="560" height="560">
+     <div>
+      <h1 data-t="heroTitulo">O ponto de encontro do centro de Aveiro.</h1>
+      <p data-t="heroSub">Corte, sinuca, bebida gelada e roupa boa no mesmo lugar. Escolha seu horário e chegue sem esperar.</p>
+      <div class="acoes">
+        <a class="btn btn-main" href="#agendar" data-t="heroBotao">Agendar sem fila</a>
+        <a class="btn btn-ghost" href="#ambiente">Conhecer o espaço</a>
+      </div>
+      <div class="pills">
+        <a href="#ecossistema">Barbearia</a><a href="#ecossistema">Bilhar</a><a href="#ecossistema">Bebidas</a><a href="#ecossistema">Moda</a>
+      </div>
+     </div>
+    </div>
+  </section>
+
+  <!-- 2. HISTÓRIA -->
+  <section id="historia">
+    <div class="wrap">
+      <h2>A nossa história</h2>
+      <p class="lead">Um espaço feito para a cidade, do jeito que a cidade usa.</p>
+      <div class="hist">
+        <!-- EDITAR DEPOIS: bloco 1, início e correria -->
+        <article class="bloco">
+          <h3>Começou na correria</h3>
+          <p>Texto provisório: a M. BarberShop existe desde 2022. Conte aqui como tudo começou, os primeiros clientes e a correria dos fins de semana, quando a fila de cadeira não parava.</p>
+        </article>
+        <!-- EDITAR DEPOIS: bloco 2, como o projeto se tornou real -->
+        <article class="bloco">
+          <h3>Do plano ao projeto real</h3>
+          <p>Texto provisório: explique como a ideia saiu do papel, o que mudou no caminho e por que o centro de Aveiro virou o lugar certo.</p>
+        </article>
+        <!-- EDITAR DEPOIS: bloco 3, espaço e equipe (a lista de barbeiros vem do bloco CONFIG no script) -->
+        <article class="bloco">
+          <h3>O espaço e a equipe</h3>
+          <p>Texto provisório: fale do ambiente e da equipe de barbeiros profissionais que atende durante a semana.</p>
+          <div class="equipe" id="equipe"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ECOSSISTEMA (os cards vêm do bloco CONFIG no script) -->
+  <section class="eco" id="ecossistema">
+    <div class="wrap">
+      <h2 data-t="ecoTitulo">Quatro motivos para passar aqui</h2>
+      <p class="lead" data-t="ecoSub">Vá cortar o cabelo e fique para a resenha.</p>
+      <div class="pilares" id="pilares"></div>
+    </div>
+  </section>
+
+  <!-- 4. AGENDAMENTO -->
+  <section id="agendar">
+    <div class="wrap">
+      <h2 data-t="agendarTitulo">Agende sem fila</h2>
+      <p class="lead" data-t="agendarSub">Escolha o serviço e o horário. A gente abre o WhatsApp com a mensagem pronta.</p>
+      <!-- EDITAR DEPOIS: textos da rotina (também no CONFIG) -->
+      <div class="rotina">
+        <div><strong data-t="rotinaFimTitulo">Fins de semana</strong><span data-t="rotinaFim">Casa cheia. Marque com antecedência.</span></div>
+        <div><strong data-t="rotinaSemanaTitulo">Durante a semana</strong><span data-t="rotinaSemana">Equipe de barbeiros com mais horários livres.</span></div>
+      </div>
+      <form id="form" novalidate>
+        <fieldset id="fsServico"><legend>Serviço</legend><div class="chips" id="servicos"></div></fieldset>
+        <fieldset><legend>Dia</legend><div class="chips" id="dias"></div></fieldset>
+        <fieldset><legend>Período</legend><div class="chips" id="periodos"></div></fieldset>
+        <fieldset id="fsBarbeiro" hidden><legend>Barbeiro</legend><div class="chips" id="barbeiros"></div></fieldset>
+        <fieldset><legend>Seu nome (opcional)</legend><input class="campo" id="nome" name="nome" type="text" autocomplete="given-name" placeholder="Como podemos te chamar?"></fieldset>
+        <p class="resumo" id="resumo" aria-live="polite"></p>
+        <a class="btn btn-main" id="enviar" href="#" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+      </form>
+    </div>
+  </section>
+
+  <!-- 5. GALERIA -->
+  <section id="ambiente">
+    <div class="wrap">
+      <h2>O ambiente</h2>
+      <!-- EDITAR DEPOIS: coloque suas fotos na pasta assets/ com os nomes do CONFIG.galeria -->
+      <p class="lead">Um espaço aberto, de conversa fácil e mesa de sinuca no meio.</p>
+      <div class="galeria" id="galeria"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="foot-logo" src="assets/monograma-m.png" alt="" width="64" height="64">
+    <h2>M. BarberShop Aveiro</h2>
+    <div class="contatos">
+      <span data-t="cidade">Aveiro - PA</span>
+      <a class="btn btn-main" data-wa href="#" target="_blank" rel="noopener">WhatsApp <span data-wa-text style="margin-left:8px;font-weight:500"></span></a>
+      <a class="btn btn-ghost" data-ig href="#" target="_blank" rel="noopener"><span data-ig-text></span></a>
+    </div>
+    <small>&copy; M. BarberShop Aveiro. Todos os direitos reservados.</small>
+  </div>
+</footer>
+
+<!-- Barra fixa no celular -->
+<div class="barra">
+  <a class="btn btn-main" href="#agendar">Agendar sem fila</a>
+  <a class="btn btn-ghost" data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+/* ============================================================
+   CONFIGURAÇÃO — EDITAR DEPOIS
+   Tudo que muda com frequência está aqui: contatos, serviços,
+   equipe, cards do ecossistema, galeria e textos principais.
+   ============================================================ */
+const CONFIG = {
+  nome: "M. BarberShop Aveiro",
+  whatsapp: "559381229788",            // só números, com 55 + DDD
+  whatsappExibicao: "+55 93 8122-9788",
+  instagram: "m.barbershopaveiro",     // sem @
+
+  textos: {
+    cidade: "Aveiro - PA",
+    heroTitulo: "O ponto de encontro do centro de Aveiro.",
+    heroSub: "Corte, sinuca, bebida gelada e roupa boa no mesmo lugar. Escolha seu horário e chegue sem esperar.",
+    heroBotao: "Agendar sem fila",
+    ecoTitulo: "Quatro motivos para passar aqui",
+    ecoSub: "Vá cortar o cabelo e fique para a resenha.",
+    agendarTitulo: "Agende sem fila",
+    agendarSub: "Escolha o serviço e o horário. A gente abre o WhatsApp com a mensagem pronta.",
+    rotinaFimTitulo: "Fins de semana",
+    rotinaFim: "Casa cheia. Marque com antecedência.",
+    rotinaSemanaTitulo: "Durante a semana",
+    rotinaSemana: "Equipe de barbeiros com mais horários livres."
+  },
+
+  // Serviços do seletor. "preco" é opcional (deixe "" para não mostrar).
+  servicos: [
+    { nome: "Corte", preco: "" },
+    { nome: "Barba", preco: "" },
+    { nome: "Corte + barba", preco: "" },
+    { nome: "Sobrancelha", preco: "" },
+    { nome: "Acabamento", preco: "" }
+  ],
+
+  periodos: ["Qualquer horário", "Manhã", "Tarde", "Noite"],
+
+  // Equipe de barbeiros. Lista vazia [] esconde a escolha de barbeiro.
+  equipe: [
+    { nome: "Barbeiro 1", dias: "seg a sex" },
+    { nome: "Barbeiro 2", dias: "seg a sex" }
+  ],
+
+  // Os 4 pilares. Use "link" para ir a uma seção ou "msg" para abrir o WhatsApp.
+  pilares: [
+    { titulo: "Barbearia", texto: "Corte e barba sem fila. Agenda concorrida no fim de semana e equipe de barbeiros na semana.", cta: "Agendar corte", link: "#agendar" },
+    { titulo: "Bilhar & Resenha", texto: "Sinuca, jogo rápido e conversa boa com a galera do centro.", cta: "Reservar mesa", msg: "Olá! Quero reservar uma mesa de sinuca. Qual horário está livre?" },
+    { titulo: "Bebidas", texto: "Bebida gelada para acompanhar o corte ou o jogo. Cardápio provisório.", cta: "Ver bebidas", msg: "Olá! Quais bebidas vocês têm hoje?" },
+    { titulo: "Moda", texto: "Roupas e acessórios selecionados para sair da cadeira com visual novo.", cta: "Ver peças", msg: "Olá! Quero ver as peças de roupa disponíveis." }
+  ],
+
+  // Fotos da pasta assets/. Se o arquivo não existir, aparece o espaço reservado.
+  galeria: [
+    { src: "assets/ambiente-1.jpg", legenda: "Fachada e entrada", grande: true },
+    { src: "assets/ambiente-2.jpg", legenda: "Cadeiras" },
+    { src: "assets/ambiente-3.jpg", legenda: "Mesa de sinuca" },
+    { src: "assets/ambiente-4.jpg", legenda: "Bebidas" },
+    { src: "assets/ambiente-5.jpg", legenda: "Moda" },
+    { src: "assets/ambiente-6.jpg", legenda: "A galera" }
+  ]
+};
+
+/* ====================== CÓDIGO (não precisa editar) ====================== */
+const $ = s => document.querySelector(s);
+const waURL = t => "https://wa.me/" + CONFIG.whatsapp + (t ? "?text=" + encodeURIComponent(t) : "");
+
+// Textos e links globais
+document.querySelectorAll("[data-t]").forEach(el => { const v = CONFIG.textos[el.dataset.t]; if (v) el.textContent = v; });
+document.querySelectorAll("[data-wa]").forEach(a => a.href = waURL("Olá! Vim pelo site da " + CONFIG.nome + "."));
+document.querySelectorAll("[data-ig]").forEach(a => a.href = "https://instagram.com/" + CONFIG.instagram);
+document.querySelectorAll("[data-ig-text]").forEach(el => el.textContent = "@" + CONFIG.instagram);
+document.querySelectorAll("[data-wa-text]").forEach(el => el.textContent = CONFIG.whatsappExibicao);
+
+// Equipe
+$("#equipe").innerHTML = CONFIG.equipe.map(b => `<span>${b.nome} (${b.dias})</span>`).join("");
+
+// Cards do ecossistema
+$("#pilares").innerHTML = CONFIG.pilares.map(p => {
+  const href = p.link || waURL(p.msg || "Olá!");
+  const ext = p.link ? "" : ' target="_blank" rel="noopener"';
+  return `<article class="card"><h3>${p.titulo}</h3><p>${p.texto}</p><a class="btn btn-ghost" href="${href}"${ext}>${p.cta}</a></article>`;
+}).join("");
+
+// Seletor de agendamento
+function chips(el, name, items, sel) {
+  el.innerHTML = items.map((it, i) =>
+    `<label><input type="radio" name="${name}" value="${it.v}"${i === sel ? " checked" : ""}><span>${it.l}</span></label>`).join("");
+}
+chips($("#servicos"), "servico", CONFIG.servicos.map(s => ({ l: s.nome + (s.preco ? " " + s.preco : ""), v: s.nome })), -1);
+
+const dias = [];
+for (let i = 0; i < 6; i++) {
+  const d = new Date(); d.setDate(d.getDate() + i);
+  const f = d.toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit" }).replace(/[.,]/g, "");
+  const l = i === 0 ? "Hoje" : i === 1 ? "Amanhã" : f;
+  dias.push({ l, v: i < 2 ? `${l} (${f})` : f });
+}
+chips($("#dias"), "dia", dias, 0);
+chips($("#periodos"), "periodo", CONFIG.periodos.map(p => ({ l: p, v: p })), 0);
+if (CONFIG.equipe.length) {
+  $("#fsBarbeiro").hidden = false;
+  chips($("#barbeiros"), "barbeiro", [{ l: "Sem preferência", v: "Sem preferência" }, ...CONFIG.equipe.map(b => ({ l: b.nome, v: b.nome }))], 0);
+}
+
+const form = $("#form"), enviar = $("#enviar"), resumo = $("#resumo");
+function atualizar() {
+  const f = new FormData(form), servico = f.get("servico");
+  const linhas = ["Olá! Quero agendar na " + CONFIG.nome + ":"];
+  if (servico) linhas.push("• Serviço: " + servico);
+  linhas.push("• Dia: " + f.get("dia"), "• Período: " + f.get("periodo"));
+  if (f.get("barbeiro")) linhas.push("• Barbeiro: " + f.get("barbeiro"));
+  if (f.get("nome").trim()) linhas.push("• Nome: " + f.get("nome").trim());
+  linhas.push("Pode confirmar o horário?");
+  enviar.href = waURL(linhas.join("\n"));
+  resumo.className = "resumo";
+  resumo.textContent = servico ? `${servico}, ${f.get("dia")}, ${f.get("periodo")}` : "Escolha um serviço para continuar.";
+}
+form.addEventListener("input", atualizar);
+form.addEventListener("submit", e => e.preventDefault());
+enviar.addEventListener("click", e => {
+  if (!new FormData(form).get("servico")) {
+    e.preventDefault();
+    resumo.className = "resumo erro";
+    resumo.textContent = "Escolha um serviço antes de agendar.";
+    $("#fsServico").scrollIntoView({ block: "center" });
+  }
+});
+atualizar();
+
+// Galeria: troca o espaço reservado pela foto quando o arquivo existir
+const gal = $("#galeria");
+CONFIG.galeria.forEach((g, i) => {
+  const d = document.createElement("div");
+  d.className = "foto" + (g.grande ? " grande" : "");
+  d.textContent = g.legenda + " (" + g.src + ")";
+  d.setAttribute("role", "img");
+  d.setAttribute("aria-label", g.legenda);
+  gal.appendChild(d);
+  const im = new Image();
+  im.onload = () => { d.style.backgroundImage = `url("${g.src}")`; d.classList.add("ok"); };
+  im.src = g.src;
+});
+</script>
+</body>
+</html>
