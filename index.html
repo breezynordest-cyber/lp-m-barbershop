@@ -6,9 +6,8 @@
 <meta name="theme-color" content="#0A0B0A">
 <title>M. BarberShop Aveiro</title>
 <meta name="description" content="Barbearia, bilhar, bebidas e moda no centro de Aveiro - PA. Agende sem fila pelo WhatsApp.">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/monograma-m.png">
-<meta property="og:image" content="assets/logo-mbarbershop.webp">
+<meta property="og:image" content="ativos/og-image.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E3323'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='800' text-anchor='middle' fill='%23C89D54' font-family='sans-serif'%3EM%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#0A0B0A;--verde:#0E3323;--bronze:#C89D54;--bronze-2:#B88A44;--texto:#F2EFE9;--suave:rgba(242,239,233,.74);--linha:rgba(242,239,233,.15);--card:#111412;--r:16px}
 *{box-sizing:border-box;margin:0}
@@ -33,7 +32,6 @@ h2{font-size:clamp(1.8rem,6vw,2.6rem);margin-bottom:12px}
 .top{position:sticky;top:0;z-index:20;background:rgba(10,11,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;line-height:1.2}
-.brand img{width:42px;height:42px;border-radius:50%;flex:none}
 .brand small{display:block;font-weight:500;font-size:.75rem;color:var(--suave)}
 .top nav{display:flex;align-items:center;gap:6px}
 .top .btn{min-height:44px;padding:0 18px;font-size:.95rem}
@@ -41,8 +39,7 @@ h2{font-size:clamp(1.8rem,6vw,2.6rem);margin-bottom:12px}
 
 /* Hero */
 .hero{position:relative;overflow:hidden;padding:48px 0 56px;background:radial-gradient(120% 80% at 90% 0%,var(--verde),transparent 62%),var(--bg)}
-.hero-grid{display:grid;gap:20px;align-items:center}
-.hero-logo{width:min(150px,38vw);height:auto;mix-blend-mode:lighten;order:-1}
+.hero::after{content:"";position:absolute;right:-90px;top:-70px;width:320px;height:320px;border-radius:50%;border:2px solid rgba(200,157,84,.35);box-shadow:0 0 0 28px rgba(200,157,84,.07),0 0 0 56px rgba(200,157,84,.04);pointer-events:none}
 .hero .wrap{position:relative;z-index:1}
 .hero h1{font-size:clamp(2.4rem,10vw,4.6rem);max-width:14ch;margin-bottom:16px}
 .hero p{color:var(--suave);font-size:1.12rem;max-width:44ch;margin-bottom:28px}
@@ -93,7 +90,6 @@ form .btn{width:100%}
 /* Rodapé */
 footer{padding:44px 0 32px;background:#070807;border-top:1px solid var(--linha)}
 footer h2{font-size:1.5rem}
-.foot-logo{width:64px;height:64px;border-radius:50%;margin-bottom:12px}
 .contatos{display:grid;gap:10px;margin:18px 0 24px;max-width:380px}
 footer small{color:var(--suave)}
 
@@ -102,7 +98,7 @@ footer small{color:var(--suave)}
 .barra .btn-main{flex:1}
 
 @media (min-width:600px){.pilares,.rotina{grid-template-columns:1fr 1fr}.hist{grid-template-columns:repeat(3,1fr)}}
-@media (min-width:768px){.hero-grid{grid-template-columns:1.2fr .8fr;gap:40px}.hero-logo{width:min(380px,100%);order:0;justify-self:center}.barra{display:none}body{padding-bottom:0}.galeria{grid-template-columns:repeat(3,1fr)}.foto.grande{grid-row:span 2;aspect-ratio:auto}form{padding:32px}form .btn{width:auto}}
+@media (min-width:768px){.barra{display:none}body{padding-bottom:0}.galeria{grid-template-columns:repeat(3,1fr)}.foto.grande{grid-row:span 2;aspect-ratio:auto}form{padding:32px}form .btn{width:auto}}
 @media (min-width:980px){.pilares{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
@@ -110,7 +106,8 @@ footer small{color:var(--suave)}
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#topo"><img src="assets/monograma-m.png" alt="" width="42" height="42"><span>M. BarberShop<small data-t="cidade">Aveiro - PA</small></span></a>
+    <!-- EDITAR DEPOIS: adicione <img src="ativos/seu-logo.png" alt=""> aqui quando subir o logotipo -->
+    <a class="brand" href="#topo"><span>M. BarberShop<small data-t="cidade">Aveiro - PA</small></span></a>
     <nav>
       <a class="ig" data-ig href="#" target="_blank" rel="noopener">Instagram</a>
       <a class="btn btn-main" href="#agendar">Agendar</a>
@@ -122,9 +119,7 @@ footer small{color:var(--suave)}
 
   <!-- 1. HERO -->
   <section class="hero">
-    <div class="wrap hero-grid">
-     <img class="hero-logo" src="assets/logo-mbarbershop.webp" alt="Logo da M. BarberShop: urbano e estilo, desde 2022" width="560" height="560">
-     <div>
+    <div class="wrap">
       <h1 data-t="heroTitulo">O ponto de encontro do centro de Aveiro.</h1>
       <p data-t="heroSub">Corte, sinuca, bebida gelada e roupa boa no mesmo lugar. Escolha seu horário e chegue sem esperar.</p>
       <div class="acoes">
@@ -134,27 +129,26 @@ footer small{color:var(--suave)}
       <div class="pills">
         <a href="#ecossistema">Barbearia</a><a href="#ecossistema">Bilhar</a><a href="#ecossistema">Bebidas</a><a href="#ecossistema">Moda</a>
       </div>
-     </div>
     </div>
   </section>
 
-  <!-- 2. HISTÓRIA -->
+  <!-- 2. HISTÓRIA (EDITAR DEPOIS) -->
   <section id="historia">
     <div class="wrap">
       <h2>A nossa história</h2>
       <p class="lead">Um espaço feito para a cidade, do jeito que a cidade usa.</p>
       <div class="hist">
-        <!-- EDITAR DEPOIS: bloco 1, início e correria -->
+        <!-- EDITAR DEPOIS: bloco 1 -->
         <article class="bloco">
           <h3>Começou na correria</h3>
-          <p>Texto provisório: a M. BarberShop existe desde 2022. Conte aqui como tudo começou, os primeiros clientes e a correria dos fins de semana, quando a fila de cadeira não parava.</p>
+          <p>Texto provisório: conte aqui como tudo começou, os primeiros atendimentos e o movimento dos fins de semana.</p>
         </article>
-        <!-- EDITAR DEPOIS: bloco 2, como o projeto se tornou real -->
+        <!-- EDITAR DEPOIS: bloco 2 -->
         <article class="bloco">
           <h3>Do plano ao projeto real</h3>
-          <p>Texto provisório: explique como a ideia saiu do papel, o que mudou no caminho e por que o centro de Aveiro virou o lugar certo.</p>
+          <p>Texto provisório: espaço reservado para a história real do projeto no centro de Aveiro.</p>
         </article>
-        <!-- EDITAR DEPOIS: bloco 3, espaço e equipe (a lista de barbeiros vem do bloco CONFIG no script) -->
+        <!-- EDITAR DEPOIS: bloco 3 + equipe no CONFIG -->
         <article class="bloco">
           <h3>O espaço e a equipe</h3>
           <p>Texto provisório: fale do ambiente e da equipe de barbeiros profissionais que atende durante a semana.</p>
@@ -178,7 +172,6 @@ footer small{color:var(--suave)}
     <div class="wrap">
       <h2 data-t="agendarTitulo">Agende sem fila</h2>
       <p class="lead" data-t="agendarSub">Escolha o serviço e o horário. A gente abre o WhatsApp com a mensagem pronta.</p>
-      <!-- EDITAR DEPOIS: textos da rotina (também no CONFIG) -->
       <div class="rotina">
         <div><strong data-t="rotinaFimTitulo">Fins de semana</strong><span data-t="rotinaFim">Casa cheia. Marque com antecedência.</span></div>
         <div><strong data-t="rotinaSemanaTitulo">Durante a semana</strong><span data-t="rotinaSemana">Equipe de barbeiros com mais horários livres.</span></div>
@@ -199,7 +192,7 @@ footer small{color:var(--suave)}
   <section id="ambiente">
     <div class="wrap">
       <h2>O ambiente</h2>
-      <!-- EDITAR DEPOIS: coloque suas fotos na pasta assets/ com os nomes do CONFIG.galeria -->
+      <!-- EDITAR DEPOIS: adicione novas fotos na pasta ativos/ e atualize CONFIG.galeria -->
       <p class="lead">Um espaço aberto, de conversa fácil e mesa de sinuca no meio.</p>
       <div class="galeria" id="galeria"></div>
     </div>
@@ -208,7 +201,6 @@ footer small{color:var(--suave)}
 
 <footer>
   <div class="wrap">
-    <img class="foot-logo" src="assets/monograma-m.png" alt="" width="64" height="64">
     <h2>M. BarberShop Aveiro</h2>
     <div class="contatos">
       <span data-t="cidade">Aveiro - PA</span>
@@ -277,14 +269,14 @@ const CONFIG = {
     { titulo: "Moda", texto: "Roupas e acessórios selecionados para sair da cadeira com visual novo.", cta: "Ver peças", msg: "Olá! Quero ver as peças de roupa disponíveis." }
   ],
 
-  // Fotos da pasta assets/. Se o arquivo não existir, aparece o espaço reservado.
+  // Fotos da pasta ativos/ já existentes no repositório.
   galeria: [
-    { src: "assets/ambiente-1.jpg", legenda: "Fachada e entrada", grande: true },
-    { src: "assets/ambiente-2.jpg", legenda: "Cadeiras" },
-    { src: "assets/ambiente-3.jpg", legenda: "Mesa de sinuca" },
-    { src: "assets/ambiente-4.jpg", legenda: "Bebidas" },
-    { src: "assets/ambiente-5.jpg", legenda: "Moda" },
-    { src: "assets/ambiente-6.jpg", legenda: "A galera" }
+    { src: "ativos/corte-1.png", legenda: "Corte", grande: true },
+    { src: "ativos/corte-2.png", legenda: "Estilo e acabamento" },
+    { src: "ativos/sinuca.png", legenda: "Mesa de sinuca" },
+    { src: "ativos/barbeiro.png", legenda: "Atendimento" },
+    { src: "ativos/bebidas-placeholder.jpg", legenda: "Bebidas (em breve)" },
+    { src: "ativos/moda-placeholder.jpg", legenda: "Moda (em breve)" }
   ]
 };
 
@@ -357,7 +349,7 @@ atualizar();
 
 // Galeria: troca o espaço reservado pela foto quando o arquivo existir
 const gal = $("#galeria");
-CONFIG.galeria.forEach((g, i) => {
+CONFIG.galeria.forEach((g) => {
   const d = document.createElement("div");
   d.className = "foto" + (g.grande ? " grande" : "");
   d.textContent = g.legenda + " (" + g.src + ")";
