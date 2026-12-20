@@ -158,6 +158,78 @@
       .mobile-bar { display: none !important; }
     }
 
+    /* ===== Menu hambúrguer lateral (somente mobile, < 860px) ===== */
+    .menu-btn, .drawer, .drawer-bg { display: none; }
+    @media (max-width: 859px) {
+      .nav-wrap { gap: 10px; }
+      .brand { min-width: 0; margin-right: auto; }
+      .brand span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .header-cta { flex-shrink: 0; white-space: nowrap; }
+      .menu-btn {
+        display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+        width: 42px; height: 42px; margin-left: -8px;
+        border: 1px solid var(--border-dark); border-radius: 10px;
+        background: transparent; color: var(--text-light); cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .menu-btn:hover, .menu-btn:focus-visible { border-color: var(--gold); color: var(--gold-soft); }
+      .drawer-bg {
+        display: block; position: fixed; inset: 0; z-index: 60;
+        background: rgba(0, 0, 0, 0.62);
+        opacity: 0; visibility: hidden;
+      }
+      .drawer {
+        display: flex; flex-direction: column;
+        position: fixed; top: 0; bottom: 0; left: 0; z-index: 61;
+        width: 82%; max-width: 360px;
+        background: var(--bg-green-deep); color: var(--text-light);
+        border-right: 1px solid var(--border-dark);
+        box-shadow: 12px 0 40px rgba(0, 0, 0, 0.45);
+        transform: translateX(-102%); visibility: hidden;
+        padding-bottom: calc(18px + var(--safe-bottom));
+      }
+      html.dr-aberto { overflow: hidden; }
+      html.dr-aberto .drawer-bg { opacity: 1; visibility: visible; }
+      html.dr-aberto .drawer { transform: translateX(0); visibility: visible; }
+      @media (prefers-reduced-motion: no-preference) {
+        .drawer-bg { transition: opacity 0.25s ease, visibility 0s linear 0.25s; }
+        .drawer { transition: transform 0.28s cubic-bezier(0.22, 0.8, 0.3, 1), visibility 0s linear 0.28s; }
+        html.dr-aberto .drawer-bg { transition: opacity 0.25s ease, visibility 0s; }
+        html.dr-aberto .drawer { transition: transform 0.28s cubic-bezier(0.22, 0.8, 0.3, 1), visibility 0s; }
+      }
+    }
+    .dr-topo {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      min-height: 66px; padding: 0 12px 0 22px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .dr-topo strong {
+      font-family: "Barlow Condensed", sans-serif; font-size: 1.35rem;
+      letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-light);
+    }
+    .dr-topo span { display: block; font-size: 0.72rem; letter-spacing: 0.08em; color: var(--gold-soft); margin-top: 2px; }
+    .dr-x {
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 42px; height: 42px; border: 1px solid var(--border-dark); border-radius: 10px;
+      background: transparent; color: var(--text-light); cursor: pointer;
+    }
+    .dr-x:hover, .dr-x:focus-visible { border-color: var(--gold); color: var(--gold-soft); }
+    .dr-links { display: flex; flex-direction: column; padding: 10px 22px; overflow-y: auto; flex: 1 1 auto; }
+    .dr-links a {
+      display: flex; align-items: baseline; gap: 14px;
+      padding: 16px 0 14px; border-bottom: 1px solid rgba(200, 157, 84, 0.16);
+      font-family: "Barlow Condensed", sans-serif; font-size: 1.9rem; line-height: 1;
+      letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-light);
+    }
+    .dr-links a i {
+      font-style: normal; font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; color: var(--gold);
+    }
+    .dr-links a:hover, .dr-links a:focus-visible { color: var(--gold-soft); }
+    .dr-cta { padding: 14px 22px 0; }
+    .dr-cta .btn { width: 100%; }
+    .dr-nota { padding: 14px 22px 0; font-size: 0.78rem; color: var(--text-muted-light); }
+
     .hero {
       position: relative;
       min-height: min(86svh, 760px);
@@ -517,6 +589,7 @@
 <body>
   <header>
     <div class="container nav-wrap">
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
       <a class="brand" href="#topo">
         <strong>M. BarberShop Aveiro</strong>
         <span>@m.barbershopaveiro · Centro</span>
@@ -594,9 +667,9 @@
       <div class="container story-grid">
         <div>
           <div class="eyebrow">História Real</div>
-          <h2>Da mata ao centro de Aveiro: a história do Marquinho</h2>
+          <h2>Da mata ao centro de Aveiro: a história do Marquinhos</h2>
           <p style="color: var(--text-muted-light); margin-top: 14px; max-width: 56ch;">
-            Marquinho trabalha na área da saúde, em região de mata e território indígena. Em uma dessas temporadas, ficou quase 50 dias sem barbeiro. Sem opção por perto, aprendeu na prática: passou a cortar o próprio cabelo.
+            Marquinhos trabalha na área da saúde, em região de mata e território indígena. Em uma dessas temporadas, ficou quase 50 dias sem barbeiro. Sem opção por perto, aprendeu na prática: passou a cortar o próprio cabelo.
           </p>
           <p style="color: var(--text-muted-light); margin-top: 12px; max-width: 56ch;">
             A mão leve vem da rotina com injetáveis: precisão, calma e cuidado com quem está na cadeira. Em 2022, ele reformou a garagem e abriu a M. BarberShop. Depois, fez capacitação em Santarém para aprimorar a técnica do corte na régua e da barba.
@@ -619,7 +692,7 @@
           </div>
           <div>
             <strong>Escala com equipe</strong>
-            <p>Estrutura pronta para receber barbeiros parceiros sem perder a identidade do Marquinho.</p>
+            <p>Estrutura pronta para receber barbeiros parceiros sem perder a identidade do Marquinhos.</p>
           </div>
         </div>
       </div>
@@ -691,6 +764,22 @@
     <a class="btn btn-ghost" href="#ecossistema">Serviços</a>
     <a class="btn btn-gold" data-agendar data-wa="Olá! Quero agendar um horário na M. BarberShop Aveiro." href="#">Agendar agora</a>
   </div>
+
+  <!-- Menu lateral (mobile) -->
+  <div class="drawer-bg" id="drawerBg"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu principal" inert>
+    <div class="dr-topo">
+      <div><strong>M. BarberShop Aveiro</strong><span>@m.barbershopaveiro · Centro</span></div>
+      <button type="button" class="dr-x" id="drawerX" aria-label="Fechar menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
+    </div>
+    <div class="dr-links" role="list" aria-label="Seções do site">
+      <a role="listitem" href="#ecossistema"><i>01</i>Ecossistema</a>
+      <a role="listitem" href="#historia"><i>02</i>Nossa história</a>
+      <a role="listitem" href="#agenda"><i>03</i>Agenda rápida</a>
+      <a role="listitem" href="#faq"><i>04</i>FAQ</a>
+    </div>
+    <div class="dr-cta"><a class="btn btn-gold" data-agendar data-wa="Olá! Quero agendar um horário na M. BarberShop Aveiro." href="#">Agendar horário</a></div>
+  </aside>
 
   <!-- Modal de agendamento: solicitação de horário em 3 etapas -->
   <dialog class="ag" id="ag" aria-label="Solicitação de horário pelo WhatsApp">
@@ -1008,6 +1097,44 @@
     });
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", limparHash);
     else limparHash();
+
+    // ===== Menu hambúrguer lateral (mobile) =====
+    const menuBtn = document.getElementById("menuBtn"), drawer = document.getElementById("drawer");
+    const drawerBg = document.getElementById("drawerBg"), drawerX = document.getElementById("drawerX");
+    const drAberto = () => document.documentElement.classList.contains("dr-aberto");
+    function drAbrir() {
+      if (drAberto()) return;
+      drawer.inert = false;
+      document.documentElement.classList.add("dr-aberto");
+      menuBtn.setAttribute("aria-expanded", "true");
+      menuBtn.setAttribute("aria-label", "Fechar menu");
+      drawerX.focus({ preventScroll: true });
+    }
+    function drFechar(devolverFoco = true) {
+      if (!drAberto()) return;
+      document.documentElement.classList.remove("dr-aberto");
+      drawer.inert = true;
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.setAttribute("aria-label", "Abrir menu");
+      if (devolverFoco) menuBtn.focus({ preventScroll: true });
+    }
+    menuBtn.addEventListener("click", () => (drAberto() ? drFechar() : drAbrir()));
+    drawerX.addEventListener("click", () => drFechar());
+    drawerBg.addEventListener("click", () => drFechar());                        // clique fora
+    drawer.querySelectorAll("a").forEach((a) => {                                // fecha e deixa o handler global rolar e limpar o #hash
+      a.addEventListener("click", () => drFechar(!a.hasAttribute("data-agendar")));
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!drAberto()) return;
+      if (e.key === "Escape") { e.preventDefault(); drFechar(); return; }
+      if (e.key === "Tab") {                                                     // mantém o foco dentro do drawer
+        const f = [...drawer.querySelectorAll("button, a[href]")];
+        const ini = f[0], fim = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === ini) { e.preventDefault(); fim.focus(); }
+        else if (!e.shiftKey && document.activeElement === fim) { e.preventDefault(); ini.focus(); }
+      }
+    });
+    matchMedia("(min-width: 860px)").addEventListener("change", (e) => { if (e.matches) drFechar(false); });
   </script>
 </body>
 </html>
