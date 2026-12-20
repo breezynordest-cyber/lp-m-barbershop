@@ -393,6 +393,27 @@
     .band-cream p.lead { color: var(--text-muted-dark); max-width: 54ch; }
 
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    /* Imagem principal da seção "O espaço" (fachada, enquanto as fotos internas não chegam) */
+    .espaco-foto {
+      margin: 0 0 32px; overflow: hidden;
+      background: var(--bg-green-deep);
+      border: 1px solid rgba(200, 157, 84, 0.55);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(8, 31, 21, 0.16);
+    }
+    .espaco-foto[hidden] { display: none; }
+    .espaco-foto img {
+      display: block; width: 100%; height: auto;
+      aspect-ratio: 4 / 3; object-fit: cover; object-position: center;
+      background: var(--bg-green-deep);
+    }
+    .espaco-foto figcaption {
+      padding: 10px 16px; font-size: 0.78rem; letter-spacing: 0.04em;
+      color: var(--text-muted-light); border-top: 1px solid rgba(200, 157, 84, 0.28);
+    }
+    @media (min-width: 700px) {
+      .espaco-foto img { aspect-ratio: 16 / 9; max-height: 480px; }
+    }
     .tab-btn {
       padding: 10px 16px;
       border-radius: 999px;
@@ -595,7 +616,7 @@
         <span>@m.barbershopaveiro · Centro</span>
       </a>
       <nav aria-label="Navegação principal">
-        <a href="#ecossistema">Ecossistema</a>
+        <a href="#espaco">O espaço</a>
         <a href="#historia">Nossa história</a>
         <a href="#agenda">Agenda rápida</a>
         <a href="#faq">FAQ</a>
@@ -629,7 +650,7 @@
         <p>Corte afiado, sinuca na mesa e resenha de verdade.</p>
         <div class="hero-actions">
           <a class="btn btn-gold" data-agendar data-wa="Olá! Quero agendar um horário na M. BarberShop Aveiro." href="#">Agendar horário</a>
-          <a class="link-hero" href="#ecossistema">Ver serviços</a>
+          <a class="link-hero" href="#espaco">Ver serviços</a>
         </div>
       </div>
       <button class="pause-btn" id="pauseBtn" type="button" aria-label="Pausar ou retomar movimento de fundo" aria-pressed="false">||</button>
@@ -642,15 +663,20 @@
       </div>
     </div>
 
-    <section class="band-cream" id="ecossistema">
+    <section class="band-cream" id="espaco">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="eyebrow">4 Pilares da Casa</div>
+            <div class="eyebrow">O espaço · 4 Pilares da Casa</div>
             <h2>Tudo no mesmo endereço</h2>
           </div>
           <p class="lead">Escolha uma aba para conferir os serviços de cadeira ou o que gira o clima da casa.</p>
         </div>
+
+        <figure class="espaco-foto">
+          <img src="assets/fachada-rebranding.jpg" alt="Visualização conceitual do rebranding da fachada da M. BarberShop Aveiro" loading="lazy" decoding="async" onerror="this.closest('figure').hidden = true">
+          <figcaption>Visualização conceitual do rebranding da fachada</figcaption>
+        </figure>
 
         <div class="tabs" role="tablist" aria-label="Pilares da M. BarberShop">
           <button class="tab-btn active" role="tab" aria-selected="true" data-tab="barbearia">Barbearia</button>
@@ -761,7 +787,7 @@
   </footer>
 
   <div class="mobile-bar">
-    <a class="btn btn-ghost" href="#ecossistema">Serviços</a>
+    <a class="btn btn-ghost" href="#espaco">Serviços</a>
     <a class="btn btn-gold" data-agendar data-wa="Olá! Quero agendar um horário na M. BarberShop Aveiro." href="#">Agendar agora</a>
   </div>
 
@@ -773,7 +799,7 @@
       <button type="button" class="dr-x" id="drawerX" aria-label="Fechar menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
     </div>
     <div class="dr-links" role="list" aria-label="Seções do site">
-      <a role="listitem" href="#ecossistema"><i>01</i>Ecossistema</a>
+      <a role="listitem" href="#espaco"><i>01</i>O espaço</a>
       <a role="listitem" href="#historia"><i>02</i>Nossa história</a>
       <a role="listitem" href="#agenda"><i>03</i>Agenda rápida</a>
       <a role="listitem" href="#faq"><i>04</i>FAQ</a>
