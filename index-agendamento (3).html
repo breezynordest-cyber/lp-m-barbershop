@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>M. BarberShop Aveiro — Barbearia, Corte na Régua, Sinuca e Resenha em Aveiro - PA</title>
+  <meta name="description" content="Barbearia no centro de Aveiro - PA: corte na régua, barba, mão leve, mesa de sinuca, cerveja gelada e agendamento rápido pelo WhatsApp." />
+  <!-- EDITAR DEPOIS: quando tiver os dados reais, adicione "url", "image", "address.streetAddress", "openingHours" e "geo" ao JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BarberShop",
+    "name": "M. BarberShop Aveiro",
+    "alternateName": "@m.barbershopaveiro",
+    "description": "Barbearia no centro de Aveiro - PA com corte na régua, barba, mesa de sinuca e cerveja gelada. Agendamento pelo WhatsApp.",
+    "telephone": "+55 93 8122-9788",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Aveiro",
+      "addressRegion": "PA",
+      "addressCountry": "BR"
+    },
+    "sameAs": [
+      "https://instagram.com/m.barbershopaveiro",
+      "https://wa.me/559381229788"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer service",
+      "telephone": "+55 93 8122-9788",
+      "url": "https://wa.me/559381229788",
+      "availableLanguage": "pt-BR"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0A0B0A;
+      --bg-green: #0E3323;
+      --bg-green-deep: #081F15;
+      --bg-cream: #F3EFE6;
+      --surface-dark: #131815;
+      --surface-cream: #FFFFFF;
+      --gold: #C89D54;
+      --gold-soft: #DFBE84;
+      --text-light: #F5F3EE;
+      --text-muted-light: #C6D0CA;
+      --text-dark: #121714;
+      --text-muted-dark: #4B5750;
+      --border-dark: rgba(200, 157, 84, 0.24);
+      --border-light: rgba(14, 51, 35, 0.16);
+      --radius: 14px;
+      --container: 1140px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.55;
+      padding-bottom: calc(74px + var(--safe-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: none; background: none; }
+
+    .container {
+      width: min(var(--container), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--gold-soft);
+      margin-bottom: 10px;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: "Barlow Condensed", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      line-height: 0.96;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-gold {
+      background: var(--gold);
+      color: #09120D;
+    }
+    .btn-gold:hover { background: var(--gold-soft); }
+    .btn-ghost {
+      border: 1px solid rgba(245, 243, 238, 0.42);
+      color: var(--text-light);
+      background: rgba(10, 11, 10, 0.55);
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold-soft); }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(10, 11, 10, 0.88);
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+      gap: 16px;
+    }
+    .brand { display: flex; flex-direction: column; gap: 2px; }
+    .brand strong {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.05em;
+      color: var(--text-light);
+    }
+    .brand span {
+      font-size: 0.72rem;
+      color: var(--gold-soft);
+      letter-spacing: 0.08em;
+    }
+    nav {
+      display: none;
+      gap: 20px;
+      font-size: 0.9rem;
+      color: var(--text-muted-light);
+    }
+    nav a:hover { color: var(--gold-soft); }
+    .header-cta { padding: 10px 16px; font-size: 0.86rem; }
+
+    @media (min-width: 860px) {
+      nav { display: flex; }
+      body { padding-bottom: 0; }
+      .mobile-bar { display: none !important; }
+    }
+
+    .hero {
+      position: relative;
+      min-height: min(86svh, 760px);
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 75% 28%, rgba(200, 157, 84, 0.24), transparent 46%),
+        linear-gradient(155deg, var(--bg-green-deep) 0%, var(--bg-green) 52%, var(--bg-dark) 100%);
+    }
+    .hero-motion {
+      position: absolute;
+      inset: -6%;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hero-motion-layer {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 68% 42%, rgba(200, 157, 84, 0.22), transparent 36%),
+        radial-gradient(circle at 28% 72%, rgba(23, 94, 63, 0.55), transparent 48%),
+        repeating-linear-gradient(
+          -24deg,
+          rgba(200, 157, 84, 0.045) 0px,
+          rgba(200, 157, 84, 0.045) 2px,
+          transparent 2px,
+          transparent 18px
+        );
+      animation: heroPan 18s ease-in-out infinite alternate;
+      transform-origin: center;
+    }
+    .hero-silhouette {
+      position: absolute;
+      right: clamp(-40px, 4vw, 60px);
+      bottom: 0;
+      width: min(68vw, 640px);
+      height: auto;
+      opacity: 0.42;
+      filter: drop-shadow(0 0 28px rgba(0, 0, 0, 0.65));
+      animation: heroFloat 11s ease-in-out infinite alternate;
+    }
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 1;
+      object-position: 68% center;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        linear-gradient(90deg, rgba(8, 16, 12, 0.7) 0%, rgba(8, 16, 12, 0.35) 38%, rgba(8, 16, 12, 0) 68%),
+        linear-gradient(180deg, rgba(10, 11, 10, 0) 55%, rgba(10, 11, 10, 0.72) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      padding: 64px 0 72px;
+    }
+    .hero h1 {
+      font-size: clamp(3.4rem, 11vw, 7rem);
+      line-height: 0.92;
+      margin-bottom: 14px;
+      text-shadow: 0 2px 28px rgba(0, 0, 0, 0.45);
+    }
+    .hero .eyebrow {
+      font-size: clamp(0.95rem, 2.4vw, 1.25rem);
+      letter-spacing: 0.3em;
+      color: var(--text-light);
+      margin-bottom: 6px;
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+    }
+    .hero p {
+      color: var(--text-light);
+      font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+      margin-bottom: 28px;
+      max-width: 56ch;
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+    .link-hero { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; color: var(--text-light); text-decoration: underline; text-decoration-color: rgba(245, 243, 238, 0.55); text-underline-offset: 6px; transition: color .2s, text-decoration-color .2s; }
+    .link-hero:hover { color: var(--gold-soft); text-decoration-color: var(--gold-soft); }
+    .pause-btn {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      z-index: 4;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: rgba(10, 11, 10, 0.78);
+      border: 1px solid var(--border-dark);
+      color: var(--gold-soft);
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+    }
+    .motion-paused .hero-motion-layer,
+    .motion-paused .hero-silhouette,
+    .motion-paused .marquee-track {
+      animation-play-state: paused !important;
+    }
+    .hero.tem-video .hero-silhouette { opacity: 0; transition: opacity .6s; }
+    @keyframes heroPan {
+      0% { transform: scale(1) translate3d(-2%, -1%, 0); }
+      100% { transform: scale(1.12) translate3d(2%, 2%, 0); }
+    }
+    @keyframes heroFloat {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-16px, -10px, 0) scale(1.04); }
+    }
+
+    .marquee {
+      background: var(--bg-green-deep);
+      border-top: 1px solid var(--border-dark);
+      border-bottom: 1px solid var(--border-dark);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-flex;
+      gap: 28px;
+      padding: 12px 0;
+      font-family: "Barlow Condensed", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 1rem;
+      color: var(--gold-soft);
+      animation: marqueeScroll 22s linear infinite;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    section { padding: 72px 0; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .section-head h2 { font-size: clamp(2.1rem, 5vw, 3.2rem); }
+
+    .band-cream {
+      background: var(--bg-cream);
+      color: var(--text-dark);
+    }
+    .band-cream .eyebrow { color: var(--bg-green); }
+    .band-cream p.lead { color: var(--text-muted-dark); max-width: 54ch; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .tab-btn {
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 1px solid var(--border-light);
+      color: var(--text-dark);
+      background: #fff;
+    }
+    .tab-btn.active {
+      background: var(--bg-green);
+      color: var(--gold-soft);
+      border-color: var(--bg-green);
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface-cream);
+      color: var(--text-dark);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .card-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+    .card h3 { font-size: 1.45rem; color: var(--bg-green); }
+    .price { font-weight: 700; color: #8A6424; font-size: 0.95rem; white-space: nowrap; }
+    .card p { color: var(--text-muted-dark); font-size: 0.92rem; }
+    .card-link {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--bg-green);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (min-width: 820px) {
+      .story-grid { grid-template-columns: 1.15fr 0.85fr; }
+    }
+    .story-box {
+      background: var(--surface-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: grid;
+      gap: 14px;
+    }
+    .story-box strong { color: var(--gold-soft); font-size: 1.05rem; }
+    .story-box p { color: var(--text-muted-light); font-size: 0.95rem; }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 820px) {
+      .controls-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .panel {
+      background: var(--surface-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 18px; }
+    .pill {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-dark);
+      color: var(--text-light);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .pill.active {
+      background: var(--bg-green);
+      border-color: var(--gold);
+      color: var(--gold-soft);
+    }
+
+    .faq-list { display: grid; gap: 10px; }
+    details {
+      background: var(--surface-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details p { color: var(--text-muted-light); margin-top: 10px; font-size: 0.94rem; }
+
+    footer {
+      border-top: 1px solid var(--border-dark);
+      padding: 36px 0;
+      color: var(--text-muted-light);
+      font-size: 0.9rem;
+    }
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      display: flex;
+      gap: 10px;
+      padding: 10px 14px calc(10px + var(--safe-bottom));
+      background: rgba(10, 11, 10, 0.95);
+      border-top: 1px solid var(--border-dark);
+      backdrop-filter: blur(12px);
+    }
+    .mobile-bar a { flex: 1; }
+
+    /* ===== Modal de agendamento: solicitação em 3 etapas (Seu horário, Confira, Conclusão) ===== */
+    html.ag-aberto { overflow: hidden; }
+    .ag { width: min(460px, calc(100% - 24px)); margin: auto; padding: 0; border: 0; border-radius: 18px; background: var(--bg-cream); color: var(--text-dark); overflow: hidden; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.75); }
+    .ag::backdrop { background: rgba(8, 31, 21, 0.78); backdrop-filter: blur(4px); }
+    .ag-in { display: flex; flex-direction: column; max-height: min(92vh, 760px); max-height: min(92dvh, 760px); }
+    .ag-topo { display: flex; align-items: center; gap: 12px; padding: 14px 14px 0 22px; }
+    .ag-passos { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .ag-passos i { height: 4px; border-radius: 4px; background: rgba(14, 51, 35, 0.16); transition: background .25s; }
+    .ag-passos[data-n="1"] i:nth-child(-n+1), .ag-passos[data-n="2"] i:nth-child(-n+2), .ag-passos[data-n="3"] i { background: var(--gold); }
+    .ag-x { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--bg-green); transition: background .2s; }
+    .ag-x:hover { background: rgba(14, 51, 35, 0.1); }
+    .ag-passo { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+    .ag-passo[hidden] { display: none; }
+    .ag-corpo { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 22px 8px; }
+    .ag-acoes { display: grid; gap: 10px; padding: 14px 22px calc(18px + var(--safe-bottom)); border-top: 1px solid var(--border-light); }
+    .ag h2 { font-size: clamp(2.3rem, 9vw, 3rem); color: var(--bg-green); margin-bottom: 16px; }
+    .ag h2:focus { outline: none; }
+    .ag-campo { margin: 0 0 14px; padding: 0; border: 0; min-width: 0; }
+    .ag label, .ag legend, .ag-rot { display: block; padding: 0; margin: 0 0 6px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted-dark); }
+    .ag select, .ag input[type="text"], .ag input[type="date"] { width: 100%; min-height: 50px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(14, 51, 35, 0.28); background: #fff; color: var(--text-dark); font: inherit; font-size: 1rem; }
+    .ag :is(select, input, button, a):focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .slots label { position: relative; margin: 0; letter-spacing: 0; text-transform: none; font-size: 1rem; color: var(--text-dark); }
+    .slots input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .slots span { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 10px; border: 1px solid rgba(14, 51, 35, 0.28); background: #fff; font-weight: 700; transition: background .2s, color .2s, border-color .2s; }
+    .slots input:checked + span { background: var(--bg-green); border-color: var(--bg-green); color: var(--text-light); }
+    .slots input:disabled { cursor: not-allowed; }
+    .slots input:disabled + span { opacity: 0.4; text-decoration: line-through; }
+    .slots input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .ag-dica { margin-top: 8px; font-size: 0.84rem; color: var(--text-muted-dark); }
+    .ag-erro { margin: 0 0 8px; padding: 10px 12px; border-left: 4px solid var(--gold); border-radius: 8px; background: rgba(200, 157, 84, 0.18); font-weight: 700; font-size: 0.9rem; color: var(--bg-green); }
+    .ag-erro:empty { display: none; }
+    .ag-res { margin: 0 0 14px; padding: 4px 16px; background: #fff; border: 1px solid var(--border-light); border-radius: 12px; }
+    .ag-res div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--border-light); }
+    .ag-res div:last-child { border-bottom: 0; }
+    .ag-res dt { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted-dark); padding-top: 3px; }
+    .ag-res dd { margin: 0; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+    .ag-aviso { margin: 0 0 8px; padding: 12px 14px; border-left: 4px solid var(--gold); border-radius: 8px; background: rgba(200, 157, 84, 0.16); font-size: 0.9rem; }
+    .ag-texto { margin-bottom: 14px; font-size: 0.95rem; color: var(--text-muted-dark); }
+    .ag-msg { max-height: 150px; overflow: auto; margin: 0 0 4px; padding: 12px 14px; border: 1px solid var(--border-light); border-radius: 10px; background: #fff; font: inherit; font-size: 0.88rem; white-space: pre-wrap; user-select: text; }
+    .ag-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .ag .btn { width: 100%; min-height: 50px; }
+    .ag-pri { background: var(--bg-green); color: var(--text-light); }
+    .ag-pri:hover { background: var(--bg-green-deep); }
+    .ag-sec { border: 1px solid rgba(14, 51, 35, 0.35); color: var(--bg-green); background: transparent; }
+    .ag-sec:hover { border-color: var(--gold); background: rgba(200, 157, 84, 0.14); }
+    @media (prefers-reduced-motion: no-preference) {
+      .ag[open] { animation: agIn .24s cubic-bezier(.2, .8, .2, 1); }
+      .ag[open]::backdrop { animation: agFade .24s ease; }
+      .ag-passo:not([hidden]) { animation: agPasso .22s ease; }
+    }
+    @keyframes agIn { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+    @keyframes agFade { from { opacity: 0; } }
+    @keyframes agPasso { from { opacity: 0; transform: translateY(8px); } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="#topo">
+        <strong>M. BarberShop Aveiro</strong>
+        <span>@m.barbershopaveiro · Centro</span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="#ecossistema">Ecossistema</a>
+        <a href="#historia">Nossa história</a>
+        <a href="#agenda">Agenda rápida</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-gold header-cta" data-agendar data-wa="Olá! Quero agendar um horário na M. BarberShop Aveiro." href="#">Agendar</a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero" id="heroSection">
+      <div class="hero-motion" aria-hidden="true">
+        <div class="hero-motion-layer"></div>
+        <svg class="hero-silhouette" viewBox="0 0 640 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="430" cy="390" rx="190" ry="70" fill="#06120C" />
+          <path d="M275 460C285 350 340 300 420 295C505 290 565 340 582 460H275Z" fill="#0B1B14" />
+          <circle cx="418" cy="202" r="68" fill="#10251C" />
+          <path d="M352 192C356 135 415 112 468 134C496 146 502 172 486 196C456 176 410 176 352 192Z" fill="#07120D" />
+          <path d="M235 280L365 246" stroke="#C89D54" stroke-width="5" stroke-linecap="round" opacity="0.65" />
+          <circle cx="222" cy="284" r="14" stroke="#DFBE84" stroke-width="4" opacity="0.7" />
+          <circle cx="255" cy="312" r="14" stroke="#DFBE84" stroke-width="4" opacity="0.7" />
+          <path d="M242 294L365 256" stroke="#C89D54" stroke-width="4" stroke-linecap="round" opacity="0.55" />
+        </svg>
+      </div>
+      <video class="hero-media" id="heroVideo" autoplay muted loop playsinline preload="auto">
+        <source src="assets/hero-loop.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <div class="eyebrow">Barbearia em Aveiro - PA</div>
+        <h1>M. BarberShop</h1>
+        <p>Corte afiado, sinuca na mesa e resenha de verdade.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" data-agendar data-wa="Olá! Quero agendar um horário na M. BarberShop Aveiro." href="#">Agendar horário</a>
+          <a class="link-hero" href="#ecossistema">Ver serviços</a>
+        </div>
+      </div>
+      <button class="pause-btn" id="pauseBtn" type="button" aria-label="Pausar ou retomar movimento de fundo" aria-pressed="false">||</button>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Corte na régua</span><span>•</span><span>Mesa de sinuca</span><span>•</span><span>Geladas &amp; resenha</span><span>•</span><span>Moda local</span><span>•</span><span>Aveiro - PA</span><span>•</span>
+        <span>Corte na régua</span><span>•</span><span>Mesa de sinuca</span><span>•</span><span>Geladas &amp; resenha</span><span>•</span><span>Moda local</span><span>•</span><span>Aveiro - PA</span><span>•</span>
+      </div>
+    </div>
+
+    <section class="band-cream" id="ecossistema">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">4 Pilares da Casa</div>
+            <h2>Tudo no mesmo endereço</h2>
+          </div>
+          <p class="lead">Escolha uma aba para conferir os serviços de cadeira ou o que gira o clima da casa.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Pilares da M. BarberShop">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="barbearia">Barbearia</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="bilhar">Bilhar / Sinuca</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="bebidas">Bebidas</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="moda">Moda</button>
+        </div>
+
+        <div class="cards-grid" id="pillarGrid"></div>
+      </div>
+    </section>
+
+    <section id="historia">
+      <div class="container story-grid">
+        <div>
+          <div class="eyebrow">História Real</div>
+          <h2>Da mata ao centro de Aveiro: a história do Marquinhos</h2>
+          <p style="color: var(--text-muted-light); margin-top: 14px; max-width: 56ch;">
+            Marquinhos trabalha na área da saúde, em região de mata e território indígena. Em uma dessas temporadas, ficou quase 50 dias sem barbeiro. Sem opção por perto, aprendeu na prática: passou a cortar o próprio cabelo.
+          </p>
+          <p style="color: var(--text-muted-light); margin-top: 12px; max-width: 56ch;">
+            A mão leve vem da rotina com injetáveis: precisão, calma e cuidado com quem está na cadeira. Em 2022, ele reformou a garagem e abriu a M. BarberShop. Depois, fez capacitação em Santarém para aprimorar a técnica do corte na régua e da barba.
+          </p>
+          <p style="color: var(--text-muted-light); margin-top: 12px; max-width: 56ch;">
+            De lá para cá, o espaço cresceu: hoje tem TV, mesa de sinuca e cerveja gelada, no centro de Aveiro - PA, para quem vem cortar o cabelo e fica para a resenha.
+          </p>
+          <p style="color: var(--text-muted-light); margin-top: 12px; max-width: 56ch;">
+            Agora a casa entra em nova fase: estruturar uma equipe de barbeiros profissionais para atender também durante a semana, mantendo o mesmo padrão de respeito, resenha e giro local.
+          </p>
+        </div>
+        <div class="story-box">
+          <div>
+            <strong>Base local, sem pose</strong>
+            <p>Linguagem direta, ambiente acolhedor e padrão visual verde escuro com bronze/dourado.</p>
+          </div>
+          <div>
+            <strong>Ecossistema que aumenta o giro</strong>
+            <p>Cliente chega para o corte, fica para uma partida de sinuca, pega uma gelada e conhece as peças da casa.</p>
+          </div>
+          <div>
+            <strong>Escala com equipe</strong>
+            <p>Estrutura pronta para receber barbeiros parceiros sem perder a identidade do Marquinhos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="agenda" style="padding-top: 0;">
+      <div class="container controls-grid">
+        <div class="panel">
+          <div class="eyebrow">Recorrência &amp; Combos</div>
+          <h3 style="font-size: 1.9rem; margin-bottom: 6px;">Escolha seu ritmo</h3>
+          <p style="color: var(--text-muted-light); font-size: 0.92rem;">Selecione o formato e monte a mensagem pronta para o WhatsApp.</p>
+          <div class="pill-row" id="planPills">
+            <button class="pill active" data-plan="Avulso">Corte avulso</button>
+            <button class="pill" data-plan="Quinzenal">Ritmo quinzenal</button>
+            <button class="pill" data-plan="Mensal">Combo + Barba mensal</button>
+          </div>
+          <a class="btn btn-gold" id="planWaBtn" href="#">Confirmar opção no WhatsApp</a>
+        </div>
+
+        <div class="panel">
+          <div class="eyebrow">Agenda Rápida</div>
+          <h3 style="font-size: 1.9rem; margin-bottom: 6px;">Próximos dias</h3>
+          <p style="color: var(--text-muted-light); font-size: 0.92rem;">Toque no dia desejado para abrir o WhatsApp com o dia preenchido.</p>
+          <div class="pill-row" id="daysRow"></div>
+          <span style="font-size: 0.82rem; color: var(--gold-soft);">Atendimento sujeito à confirmação de horário na conversa.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Dúvidas Frequentes</div>
+            <h2>Antes de chegar</h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Como funciona o agendamento? <span>+</span></summary>
+            <p>Você escolhe o serviço, o ritmo ou o dia aqui na página e o botão abre o WhatsApp da M. BarberShop Aveiro com a mensagem pronta.</p>
+          </details>
+          <details>
+            <summary>Posso levar foto de referência do corte? <span>+</span></summary>
+            <p>Sim. Mande a foto no WhatsApp junto com o horário desejado para alinhar o acabamento antes da cadeira.</p>
+          </details>
+          <details>
+            <summary>Tem encaixe ou espera na resenha? <span>+</span></summary>
+            <p>Sempre que possível encaixamos, mas quem agenda pelo WhatsApp tem prioridade. Enquanto aguarda, dá para aproveitar o espaço.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>
+        <strong class="brand-font" style="color: var(--text-light); font-size: 1.2rem;">M. BarberShop Aveiro</strong>
+        <p>Centro · Aveiro - PA · @m.barbershopaveiro</p>
+      </div>
+      <div style="display: flex; gap: 14px; align-items: center;">
+        <a class="btn btn-ghost" data-wa="Olá! Vim pelo site da M. BarberShop Aveiro e quero tirar uma dúvida." href="#">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a class="btn btn-ghost" href="#ecossistema">Serviços</a>
+    <a class="btn btn-gold" data-agendar data-wa="Olá! Quero agendar um horário na M. BarberShop Aveiro." href="#">Agendar agora</a>
+  </div>
+
+  <!-- Modal de agendamento: solicitação de horário em 3 etapas -->
+  <dialog class="ag" id="ag" aria-label="Solicitação de horário pelo WhatsApp">
+    <div class="ag-in">
+      <div class="ag-topo">
+        <div class="ag-passos" id="agPassos" data-n="1" role="progressbar" aria-label="Etapas do agendamento" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-valuetext="Etapa 1 de 3"><i></i><i></i><i></i></div>
+        <button type="button" class="ag-x" id="agFechar" aria-label="Fechar agendamento"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
+      </div>
+
+      <!-- Etapa 1: Seu horário -->
+      <form class="ag-passo" id="agP1" novalidate>
+        <div class="ag-corpo">
+          <h2 id="agH1" tabindex="-1">Seu horário</h2>
+          <div class="ag-campo"><label for="agServ">Serviço</label><select id="agServ" name="ag_servico" required></select></div>
+          <div class="ag-campo"><label for="agEstilo">Estilo</label><select id="agEstilo" name="ag_estilo"></select></div>
+          <div class="ag-campo" id="agOutroBox" hidden><label for="agOutro">Estilo ou observação</label><input type="text" id="agOutro" name="ag_outro" maxlength="120" autocomplete="off" placeholder="Ex.: degradê baixo e barba alinhada"></div>
+          <div class="ag-campo"><label for="agData">Data</label><input type="date" id="agData" name="ag_data" required></div>
+          <fieldset class="ag-campo" id="agFsHora"><legend>Horário</legend><div class="slots" id="agSlots"></div><p class="ag-dica" id="agDica"></p></fieldset>
+          <p class="ag-erro" id="agErro" aria-live="polite"></p>
+        </div>
+        <div class="ag-acoes"><button type="submit" class="btn ag-pri">Revisar</button></div>
+      </form>
+
+      <!-- Etapa 2: Confira -->
+      <section class="ag-passo" id="agP2" hidden>
+        <div class="ag-corpo">
+          <h2 id="agH2" tabindex="-1">Confira</h2>
+          <dl class="ag-res" id="agRes2"></dl>
+          <p class="ag-aviso"><strong>Solicitação de horário (pré-agendamento via WhatsApp).</strong> Ao tocar no botão abaixo, abrimos o WhatsApp da barbearia com a mensagem pronta e você só precisa enviar. A vaga só é confirmada depois da resposta da equipe; este passo não reserva nem bloqueia a agenda.</p>
+        </div>
+        <div class="ag-acoes">
+          <a class="btn ag-pri" id="agWa" href="https://wa.me/559381229788" target="_blank" rel="noopener noreferrer">Enviar para a barbearia no WhatsApp</a>
+          <button type="button" class="btn ag-sec" id="agEditar">Editar</button>
+        </div>
+      </section>
+
+      <!-- Etapa 3: Conclusão -->
+      <section class="ag-passo" id="agP3" hidden>
+        <div class="ag-corpo">
+          <h2 id="agH3" tabindex="-1">Solicitação no WhatsApp</h2>
+          <p class="ag-texto">Abrimos o WhatsApp da barbearia com a mensagem pronta. Falta só você enviar por lá. A vaga é confirmada depois da resposta da equipe.</p>
+          <p class="ag-rot">Resumo da solicitação</p>
+          <dl class="ag-res" id="agRes3"></dl>
+          <p class="ag-rot">Mensagem</p>
+          <pre class="ag-msg" id="agMsg"></pre>
+          <p class="ag-dica">Se o WhatsApp não abriu, copie a mensagem e envie para <span id="agNum"></span>.</p>
+          <p class="ag-live" id="agLive" aria-live="polite"></p>
+        </div>
+        <div class="ag-acoes">
+          <button type="button" class="btn ag-pri" id="agConcluir">Concluir</button>
+          <button type="button" class="btn ag-sec" id="agCopiar">Copiar mensagem</button>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <script>
+    const WA_NUMBER = "559381229788";
+    const PILLARS = {
+      barbearia: [
+        { title: "Corte na régua", price: "Consultar", desc: "Degradê, social ou alinhamento com acabamento limpo. ~35 min." },
+        { title: "Corte + Barba", price: "Consultar", desc: "Combo completo com navalha, toalha morna e finalização. ~55 min." },
+        { title: "Acabamento / Pezinho", price: "Consultar", desc: "Manutenção rápida entre cortes para manter o visual em dia. ~15 min." }
+      ],
+      bilhar: [
+        { title: "Mesa de sinuca", price: "No local", desc: "Partidas para descontrair antes ou depois do atendimento." },
+        { title: "Resenha de fim de semana", price: "Ponto de encontro", desc: "Clima de bairro com música e troca de ideia." }
+      ],
+      bebidas: [
+        { title: "Geladas & Refrescos", price: "No balcão", desc: "Opções trincando para acompanhar a resenha no espaço." },
+        { title: "Café & Água", price: "Cortesia / Balcão", desc: "Atendimento simples e direto do início ao fim." }
+      ],
+      moda: [
+        { title: "Camisetas & Streetwear", price: "Estoque local", desc: "Peças selecionadas para fechar o visual direto na barbearia." },
+        { title: "Bonés & Acessórios", price: "Sob consulta", desc: "Drops pontuais alinhados à identidade da M. BarberShop." }
+      ]
+    };
+
+    function waUrl(text) {
+      return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
+
+    document.querySelectorAll("[data-wa]").forEach((el) => {
+      el.href = waUrl(el.getAttribute("data-wa"));
+      el.target = "_blank";
+      el.rel = "noopener noreferrer";
+    });
+
+    const pillarGrid = document.getElementById("pillarGrid");
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    function renderPillar(key) {
+      const items = PILLARS[key] || [];
+      pillarGrid.innerHTML = items.map((item) => `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <h3>${item.title}</h3>
+              <span class="price">${item.price}</span>
+            </div>
+            <p style="margin-top: 8px;">${item.desc}</p>
+          </div>
+          <a class="card-link" target="_blank" rel="noopener noreferrer" href="${waUrl(`Olá! Quero saber mais sobre ${item.title} na M. BarberShop Aveiro.`)}">Chamar no WhatsApp</a>
+        </article>
+      `).join("");
+    }
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabButtons.forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        renderPillar(btn.dataset.tab);
+      });
+    });
+    renderPillar("barbearia");
+
+    let selectedPlan = "Avulso";
+    const planWaBtn = document.getElementById("planWaBtn");
+    function updatePlanLink() {
+      planWaBtn.href = waUrl(`Olá! Tenho interesse na opção "${selectedPlan}" na M. BarberShop Aveiro.`);
+      planWaBtn.target = "_blank";
+      planWaBtn.rel = "noopener noreferrer";
+    }
+    document.querySelectorAll("#planPills .pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#planPills .pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        selectedPlan = pill.dataset.plan;
+        updatePlanLink();
+      });
+    });
+    updatePlanLink();
+
+    const daysRow = document.getElementById("daysRow");
+    const formatter = new Intl.DateTimeFormat("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit" });
+    for (let i = 0; i < 5; i++) {
+      const d = new Date();
+      d.setDate(d.getDate() + i);
+      const label = formatter.format(d).replace(".", "");
+      const a = document.createElement("a");
+      a.className = "pill";
+      a.textContent = i === 0 ? `Hoje (${label})` : label;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.href = waUrl(`Olá! Quero ver horários disponíveis para ${label} na M. BarberShop Aveiro.`);
+      daysRow.appendChild(a);
+    }
+
+    const heroSection = document.getElementById("heroSection");
+    const video = document.getElementById("heroVideo");
+    const pauseBtn = document.getElementById("pauseBtn");
+    let paused = false;
+
+    const falhou = () => { video.style.display = "none"; };
+    const fonte = video.querySelector("source");
+    if (fonte) fonte.addEventListener("error", falhou);   // com <source>, o erro acontece nela, não no <video>
+    video.addEventListener("error", falhou);
+    video.addEventListener("playing", () => heroSection.classList.add("tem-video"));
+    const tocar = () => { if (!paused) video.play().catch(() => {}); };
+    tocar();
+    addEventListener("pointerdown", tocar, { once: true });   // iPhone em economia de bateria: toca no 1º toque
+
+    pauseBtn.addEventListener("click", () => {
+      paused = !paused;
+      heroSection.classList.toggle("motion-paused", paused);
+      if (paused) {
+        video.pause();
+        pauseBtn.textContent = "▶";
+        pauseBtn.setAttribute("aria-pressed", "true");
+      } else {
+        video.play().catch(() => {});
+        pauseBtn.textContent = "||";
+        pauseBtn.setAttribute("aria-pressed", "false");
+      }
+    });
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) pauseBtn.click();   // respeita quem pediu menos movimento
+    // ===== Agendamento em modal (solicitação de horário em 3 etapas) =====
+    const AG_SLOTS = ["09:00", "10:30", "13:00", "14:30", "16:00", "17:30"];   // EDITAR: horários oferecidos
+    const AG_NUM_EXIBICAO = "(93) 8122-9788";
+    const AG_ESTILOS = ["Decidir na hora", "Volume no topo", "Degradê", "Corte clássico", "Outro"];   // EDITAR: opções de estilo ("Outro" abre o campo de texto)
+    // ==AG-PURE-INI
+    function agHojeISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+    function agDataExtenso(iso) {
+      return new Date(iso + "T12:00:00").toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" });
+    }
+    function agMontarMensagem(d) {
+      const l = ["Olá! Quero solicitar um horário na M. BarberShop Aveiro.", "", "Serviço: " + d.servico];
+      if (d.estilo) l.push("Estilo ou observação: " + d.estilo);
+      l.push("Data: " + agDataExtenso(d.data), "Horário: " + d.hora, "", "Pode me confirmar a disponibilidade?");
+      return l.join("\n");
+    }
+    // ==AG-PURE-FIM
+    const agEsc = (t) => t.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const agEl = (id) => document.getElementById(id);
+    const ag = agEl("ag"), agForm = agEl("agP1"), agServ = agEl("agServ"), agEstilo = agEl("agEstilo"), agData = agEl("agData");
+    const agOutroBox = agEl("agOutroBox"), agOutro = agEl("agOutro");
+    const agSlots = agEl("agSlots"), agErro = agEl("agErro"), agPassos = agEl("agPassos");
+    let agUltimoFoco = null, agPedido = null, agMsgTexto = "", agTimerCopia;
+
+    agServ.innerHTML = '<option value="">Selecione o serviço</option>' + PILLARS.barbearia.map((i) => `<option>${i.title}</option>`).join("");
+    agSlots.innerHTML = AG_SLOTS.map((h) => `<label><input type="radio" name="ag_hora" value="${h}"><span>${h}</span></label>`).join("");
+    agEl("agNum").textContent = AG_NUM_EXIBICAO;
+    agEstilo.innerHTML = AG_ESTILOS.map((e) => `<option>${e}</option>`).join("");
+    agEstilo.addEventListener("change", () => {                                  // "Outro" revela o campo de texto
+      const outro = agEstilo.value === "Outro";
+      agOutroBox.hidden = !outro;
+      if (outro) agOutro.focus(); else agOutro.value = "";
+    });
+
+    function agAtualizarSlots() {
+      const hoje = agData.value === agHojeISO(), n = new Date(), agora = n.getHours() * 60 + n.getMinutes();
+      let livres = 0;
+      agSlots.querySelectorAll("input").forEach((inp) => {
+        const [h, m] = inp.value.split(":").map(Number);
+        inp.disabled = hoje && h * 60 + m <= agora;
+        if (inp.disabled && inp.checked) inp.checked = false;
+        if (!inp.disabled) livres++;
+      });
+      agEl("agDica").textContent = livres ? "" : "Sem horários livres hoje. Escolha outra data.";
+    }
+    function agIrPasso(n, foco = true) {
+      [1, 2, 3].forEach((i) => { agEl("agP" + i).hidden = i !== n; });
+      agPassos.dataset.n = n;
+      agPassos.setAttribute("aria-valuenow", n);
+      agPassos.setAttribute("aria-valuetext", `Etapa ${n} de 3`);
+      agEl("agCopiar").textContent = "Copiar mensagem";
+      ag.querySelectorAll(".ag-corpo").forEach((c) => { c.scrollTop = 0; });
+      if (foco) agEl("agH" + n).focus({ preventScroll: true });
+    }
+    function agAbrir() {
+      if (ag.open) return;
+      agUltimoFoco = document.activeElement;
+      agData.min = agHojeISO();
+      if (!agData.value || agData.value < agData.min) agData.value = agData.min;
+      agAtualizarSlots(); agErro.textContent = ""; agIrPasso(1, false);
+      ag.showModal();
+      document.documentElement.classList.add("ag-aberto");
+      agEl("agH1").focus({ preventScroll: true });
+    }
+    ag.addEventListener("close", () => {
+      document.documentElement.classList.remove("ag-aberto");
+      if (agUltimoFoco && agUltimoFoco.focus) agUltimoFoco.focus({ preventScroll: true });
+    });
+    ag.addEventListener("click", (e) => { if (e.target === ag) ag.close(); });   // clique fora (ESC já fecha nativamente)
+    agEl("agFechar").addEventListener("click", () => ag.close());
+    document.addEventListener("click", (e) => {                                  // todos os CTAs de agendamento
+      const a = e.target.closest("[data-agendar]");
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault(); agAbrir();
+    });
+    agData.addEventListener("input", agAtualizarSlots);
+    agForm.addEventListener("input", () => { agErro.textContent = ""; });
+
+    const agLinhas = (d) => [["Serviço", d.servico], d.estilo ? ["Estilo ou observação", d.estilo] : null, ["Data", agDataExtenso(d.data)], ["Horário", d.hora]]
+      .filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${agEsc(v)}</dd></div>`).join("");
+
+    agForm.addEventListener("submit", (e) => {                                   // "Revisar"
+      e.preventDefault();
+      const marcado = agSlots.querySelector("input:checked");
+      const outro = agEstilo.value === "Outro";
+      const d = { servico: agServ.value, estilo: outro ? agOutro.value.trim() : agEstilo.value, data: agData.value, hora: marcado ? marcado.value : "" };
+      const falha = (msg, campo) => { agErro.textContent = msg; if (campo) campo.focus(); };
+      if (!d.servico) return falha("Escolha o serviço.", agServ);
+      if (outro && !d.estilo) return falha("Digite o estilo ou a observação.", agOutro);
+      if (!d.data || d.data < agHojeISO()) return falha("Escolha uma data a partir de hoje.", agData);
+      if (!d.hora) return falha("Escolha um horário.", agSlots.querySelector("input:not(:disabled)"));
+      agPedido = d; agMsgTexto = agMontarMensagem(d);
+      agEl("agRes2").innerHTML = agEl("agRes3").innerHTML = agLinhas(d);
+      agEl("agMsg").textContent = agMsgTexto;
+      agEl("agWa").href = waUrl(agMsgTexto);
+      agIrPasso(2);
+    });
+    agEl("agEditar").addEventListener("click", () => agIrPasso(1));
+    agEl("agWa").addEventListener("click", () => { setTimeout(() => agIrPasso(3), 150); });   // abre o WhatsApp e mostra a etapa 3
+
+    async function agCopiarTexto(t) {
+      try { await navigator.clipboard.writeText(t); return true; } catch (_) {}
+      const ta = document.createElement("textarea");
+      ta.value = t; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;opacity:0";
+      ag.appendChild(ta); ta.select(); let ok = false;
+      try { ok = document.execCommand("copy"); } catch (_) {}
+      ta.remove(); return ok;
+    }
+    agEl("agCopiar").addEventListener("click", async (e) => {
+      const b = e.currentTarget, ok = agMsgTexto && await agCopiarTexto(agMsgTexto);
+      b.textContent = ok ? "Copiado!" : "Não foi possível copiar";
+      agEl("agLive").textContent = b.textContent;
+      clearTimeout(agTimerCopia);
+      agTimerCopia = setTimeout(() => { b.textContent = "Copiar mensagem"; agEl("agLive").textContent = ""; }, 2200);
+    });
+    agEl("agConcluir").addEventListener("click", () => {
+      agForm.reset(); agOutroBox.hidden = true; agData.value = agHojeISO(); agPedido = null; agMsgTexto = "";
+      ag.close();
+    });
+  </script>
+</body>
+</html>
