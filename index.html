@@ -414,6 +414,9 @@
     @media (min-width: 700px) {
       .espaco-foto img { aspect-ratio: 16 / 9; max-height: 480px; }
     }
+    @media (max-width: 768px) {   /* mobile: mostra a fachada inteira, sem cortar o monograma "M" com coroa */
+      .espaco-foto img { aspect-ratio: auto; height: auto; max-height: none; object-fit: contain; background: #081F15; }
+    }
     .tab-btn {
       padding: 10px 16px;
       border-radius: 999px;
