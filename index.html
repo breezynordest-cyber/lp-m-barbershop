@@ -793,6 +793,7 @@
       <form class="ag-passo" id="agP1" novalidate>
         <div class="ag-corpo">
           <h2 id="agH1" tabindex="-1">Seu horário</h2>
+          <div class="ag-campo"><label for="agNome">Nome</label><input type="text" id="agNome" name="ag_nome" maxlength="60" autocomplete="name" required placeholder="Seu nome"></div>
           <div class="ag-campo"><label for="agServ">Serviço</label><select id="agServ" name="ag_servico" required></select></div>
           <div class="ag-campo"><label for="agEstilo">Estilo</label><select id="agEstilo" name="ag_estilo"></select></div>
           <div class="ag-campo" id="agOutroBox" hidden><label for="agOutro">Estilo ou observação</label><input type="text" id="agOutro" name="ag_outro" maxlength="120" autocomplete="off" placeholder="Ex.: degradê baixo e barba alinhada"></div>
@@ -971,7 +972,7 @@
       return new Date(iso + "T12:00:00").toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" });
     }
     function agMontarMensagem(d) {
-      const l = ["Olá! Quero solicitar um horário na M. BarberShop Aveiro.", "", "Serviço: " + d.servico];
+      const l = ["Olá! Quero solicitar um horário na M. BarberShop Aveiro.", "", "Cliente: " + (d.nome || "Cliente"), "Serviço: " + d.servico];
       if (d.estilo) l.push("Estilo ou observação: " + d.estilo);
       l.push("Data: " + agDataExtenso(d.data), "Horário: " + d.hora, "", "Pode me confirmar a disponibilidade?");
       return l.join("\n");
@@ -979,7 +980,7 @@
     // ==AG-PURE-FIM
     const agEsc = (t) => t.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const agEl = (id) => document.getElementById(id);
-    const ag = agEl("ag"), agForm = agEl("agP1"), agServ = agEl("agServ"), agEstilo = agEl("agEstilo"), agData = agEl("agData");
+    const ag = agEl("ag"), agForm = agEl("agP1"), agNome = agEl("agNome"), agServ = agEl("agServ"), agEstilo = agEl("agEstilo"), agData = agEl("agData");
     const agOutroBox = agEl("agOutroBox"), agOutro = agEl("agOutro");
     const agSlots = agEl("agSlots"), agErro = agEl("agErro"), agPassos = agEl("agPassos");
     let agUltimoFoco = null, agPedido = null, agMsgTexto = "", agTimerCopia;
@@ -1038,15 +1039,16 @@
     agData.addEventListener("input", agAtualizarSlots);
     agForm.addEventListener("input", () => { agErro.textContent = ""; });
 
-    const agLinhas = (d) => [["Serviço", d.servico], d.estilo ? ["Estilo ou observação", d.estilo] : null, ["Data", agDataExtenso(d.data)], ["Horário", d.hora]]
+    const agLinhas = (d) => [["Cliente", d.nome || "Cliente"], ["Serviço", d.servico], d.estilo ? ["Estilo ou observação", d.estilo] : null, ["Data", agDataExtenso(d.data)], ["Horário", d.hora]]
       .filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${agEsc(v)}</dd></div>`).join("");
 
     agForm.addEventListener("submit", (e) => {                                   // "Revisar"
       e.preventDefault();
       const marcado = agSlots.querySelector("input:checked");
       const outro = agEstilo.value === "Outro";
-      const d = { servico: agServ.value, estilo: outro ? agOutro.value.trim() : agEstilo.value, data: agData.value, hora: marcado ? marcado.value : "" };
+      const d = { nome: agNome.value.trim().replace(/\s+/g, " "), servico: agServ.value, estilo: outro ? agOutro.value.trim() : agEstilo.value, data: agData.value, hora: marcado ? marcado.value : "" };
       const falha = (msg, campo) => { agErro.textContent = msg; if (campo) campo.focus(); };
+      if (!d.nome) return falha("Digite seu nome.", agNome);
       if (!d.servico) return falha("Escolha o serviço.", agServ);
       if (outro && !d.estilo) return falha("Digite o estilo ou a observação.", agOutro);
       if (!d.data || d.data < agHojeISO()) return falha("Escolha uma data a partir de hoje.", agData);
