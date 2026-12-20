@@ -302,6 +302,7 @@
     }
 
     section { padding: 72px 0; }
+    section { scroll-margin-top: 82px; }   /* compensa o header fixo ao navegar por âncora */
     .section-head {
       display: flex;
       flex-wrap: wrap;
@@ -989,6 +990,24 @@
       agForm.reset(); agOutroBox.hidden = true; agData.value = agHojeISO(); agPedido = null; agMsgTexto = "";
       ag.close();
     });
+
+    // ===== Navegação interna sem #hash na URL =====
+    const limparHash = () => history.replaceState(null, "", window.location.pathname + window.location.search);
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+      const id = decodeURIComponent((a.getAttribute("href") || "").slice(1));
+      if (!id) return;                                                           // href="#" puro: não é âncora
+      const alvo = id === "topo" ? null : document.getElementById(id);
+      if (id !== "topo" && !alvo) return;
+      e.preventDefault();
+      const suave = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+      if (alvo) alvo.scrollIntoView({ behavior: suave, block: "start" });        // respeita scroll-margin-top
+      else window.scrollTo({ top: 0, behavior: suave });                         // #topo
+      limparHash();
+    });
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", limparHash);
+    else limparHash();
   </script>
 </body>
 </html>
